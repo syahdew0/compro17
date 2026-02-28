@@ -75,24 +75,24 @@ onMounted(() => {
 }
 
 .ui-band-soft {
-  background: linear-gradient(180deg, rgba(248, 252, 250, 0.9), rgba(237, 247, 241, 0.9));
+  background: linear-gradient(180deg, rgba(250, 251, 255, 0.9), rgba(245, 247, 252, 0.9));
 }
 
 .ui-band-soft::before {
   background-image:
-    radial-gradient(circle at 8% 18%, rgba(47, 125, 91, 0.1), transparent 22%),
-    radial-gradient(circle at 90% 80%, rgba(127, 191, 159, 0.12), transparent 24%);
+    radial-gradient(circle at 8% 18%, rgba(198, 61, 54, 0.09), transparent 22%),
+    radial-gradient(circle at 90% 80%, rgba(148, 163, 184, 0.14), transparent 24%);
 }
 
 .ui-band-white {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.9));
 }
 
 .ui-band-white::before {
   background-image:
     linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
     linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 36px 36px;
-  opacity: 0.28;
+  background-size: 42px 42px;
+  opacity: 0.2;
 }
 </style>

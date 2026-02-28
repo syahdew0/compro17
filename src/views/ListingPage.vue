@@ -1,29 +1,29 @@
 <template>
-  <main class="min-h-screen bg-slate-50">
+  <main class="page-shell">
     <!-- Header -->
-    <div class="bg-gradient-to-r from-primary via-emerald-600 to-secondary text-white py-16">
+    <div class="page-hero">
       <div class="section-container">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Portofolio Proyek</h1>
-        <p class="text-xl text-emerald-50">Eksplorasi proyek dan solusi yang kami kerjakan untuk berbagai kebutuhan bisnis</p>
+        <h1 class="page-hero-title">Portofolio Proyek</h1>
+        <p class="page-hero-subtitle">Eksplorasi proyek dan solusi yang kami kerjakan untuk berbagai kebutuhan bisnis</p>
       </div>
     </div>
 
     <div class="section-container">
       <!-- Filters -->
-      <div class="bg-white rounded-2xl shadow-lg p-6 -mt-8 mb-8">
+      <div class="page-panel -mt-8 mb-8">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
           <!-- Search -->
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Cari proyek atau solusi..."
-            class="px-4 py-3 rounded-lg border border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+            class="surface-input"
           />
           
           <!-- Category Filter -->
           <select
             v-model="selectedCategory"
-            class="px-4 py-3 rounded-lg border border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+            class="surface-select"
           >
             <option :value="null">Semua Kategori</option>
             <option v-for="category in categories" :key="category.id" :value="category.id">
@@ -34,7 +34,7 @@
           <!-- Sort -->
           <select
             v-model="sortBy"
-            class="px-4 py-3 rounded-lg border border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
+            class="surface-select"
           >
             <option value="newest">Terbaru</option>
             <option value="impact-high">Dampak Tertinggi</option>
@@ -71,7 +71,7 @@
               :alt="listing.post?.title"
               class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
             />
-            <div class="absolute top-4 right-4 bg-secondary text-white px-3 py-1 rounded-full font-semibold">
+            <div class="absolute top-4 right-4 chip-price">
               {{ formatPrice(listing.price) }}
             </div>
           </div>
@@ -97,10 +97,10 @@
           :key="page"
           @click="currentPage = page"
           :class="[
-            'px-4 py-2 rounded-lg font-medium transition-all',
+            'page-pagination-btn',
             currentPage === page
-              ? 'bg-primary text-white'
-              : 'bg-white text-slate-700 hover:bg-slate-100'
+              ? 'page-pagination-btn-active'
+              : ''
           ]"
         >
           {{ page }}

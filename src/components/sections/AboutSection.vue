@@ -1,49 +1,63 @@
 <template>
   <section class="section-container">
-    <div class="about-shell relative overflow-hidden rounded-[2rem] p-6 shadow-2xl md:p-10 lg:p-12">
-      <div class="absolute -top-20 -right-16 h-56 w-56 rounded-full bg-emerald-300/30 blur-3xl"></div>
-      <div class="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-green-200/35 blur-3xl"></div>
+    <div class="about-shell relative overflow-hidden rounded-[2rem] p-6 md:p-10 lg:p-12">
+      <div class="absolute -top-20 -right-16 h-56 w-56 rounded-full bg-primary/20 blur-3xl"></div>
+      <div class="absolute -bottom-20 -left-16 h-52 w-52 rounded-full bg-slate-300/35 blur-3xl"></div>
 
-      <div class="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
-        <div class="order-2 lg:order-1">
-          <span class="section-kicker border-white/30 bg-white/20 text-white">
+      <div class="relative">
+        <div class="mx-auto mb-10 max-w-4xl text-center">
+          <span class="section-kicker">
             {{ sectionState.badge }}
           </span>
-
-          <h2 class="mt-5 text-4xl font-bold leading-tight text-white md:text-5xl">
+          <h2 class="mt-5 text-4xl font-bold leading-tight text-secondary md:text-5xl">
             {{ sectionState.title }}
           </h2>
-
-          <p class="mt-5 text-base leading-relaxed text-slate-100 md:text-lg">
+          <p class="mt-5 text-base leading-relaxed text-slate-600 md:text-lg">
             {{ sectionState.content }}
           </p>
-
-          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div
-              v-for="(attr, index) in sectionState.attributes"
-              :key="index"
-              class="glass-panel border-white/30 bg-white/10 p-4"
-            >
-              <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-white/20 text-emerald-100">
-                <i class="fas fa-check"></i>
-              </div>
-              <h4 class="font-semibold text-white">{{ attr.title }}</h4>
-              <p class="mt-1 text-sm text-slate-100/90">{{ attr.content }}</p>
-            </div>
-          </div>
         </div>
 
-        <div class="order-1 lg:order-2">
-          <div class="relative overflow-hidden rounded-3xl border border-white/30 shadow-2xl">
-            <img
-              :src="sectionState.image"
-              :alt="sectionState.title"
-              class="h-[420px] w-full object-cover md:h-[520px]"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/25 to-transparent"></div>
-            <div class="absolute bottom-5 left-5 rounded-xl border border-white/30 bg-slate-900/35 px-4 py-3 backdrop-blur-md">
-              <p class="text-xs uppercase tracking-widest text-emerald-100">Core Value</p>
-              <p class="text-sm font-semibold text-white">Integrity, Innovation, Impact</p>
+        <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_auto_1fr] lg:gap-8">
+          <div class="grid grid-cols-1 gap-4">
+            <div
+              v-for="(attr, index) in leftAttributes"
+              :key="index"
+              class="card p-4"
+            >
+              <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <i class="fas fa-check"></i>
+              </div>
+              <h4 class="font-semibold text-slate-900">{{ attr.title }}</h4>
+              <p class="mt-1 text-sm text-slate-600">{{ attr.content }}</p>
+            </div>
+          </div>
+
+          <div class="mx-auto w-full max-w-md lg:max-w-lg">
+            <div class="relative overflow-hidden rounded-3xl border border-slate-200 shadow-xl shadow-slate-900/10">
+              <img
+                :src="sectionState.image"
+                :alt="sectionState.title"
+                class="h-[420px] w-full object-cover md:h-[520px]"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/55 via-transparent to-transparent"></div>
+              <div class="absolute bottom-5 left-5 rounded-xl border border-white/70 bg-white/85 px-4 py-3 backdrop-blur-md">
+                <p class="text-xs uppercase tracking-widest text-primary">Core Value</p>
+                <p class="text-sm font-semibold text-secondary">Integrity, Innovation, Impact</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4">
+            <div
+              v-for="(attr, index) in rightAttributes"
+              :key="index"
+              class="card p-4"
+            >
+              <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <i class="fas fa-check"></i>
+              </div>
+              <h4 class="font-semibold text-slate-900">{{ attr.title }}</h4>
+              <p class="mt-1 text-sm text-slate-600">{{ attr.content }}</p>
             </div>
           </div>
         </div>
@@ -53,7 +67,7 @@
 </template>
 
 <script setup>
-import { ref, watch, onMounted } from 'vue';
+import { ref, watch, onMounted, computed } from 'vue';
 
 const HOME_PAGE = 'Home';
 const HOME_STORAGE_KEY = `customPageData:${HOME_PAGE}`;
@@ -80,6 +94,14 @@ const baseSection = {
 };
 
 const sectionState = ref({ ...baseSection });
+const leftAttributes = computed(() => {
+  const attrs = sectionState.value?.attributes || [];
+  return attrs.slice(0, Math.ceil(attrs.length / 2));
+});
+const rightAttributes = computed(() => {
+  const attrs = sectionState.value?.attributes || [];
+  return attrs.slice(Math.ceil(attrs.length / 2));
+});
 
 const getCachedHomeData = () => {
   if (typeof window === 'undefined') return null;
@@ -152,7 +174,9 @@ onMounted(() => {
 <style scoped>
 .about-shell {
   background:
-    linear-gradient(130deg, rgba(28, 94, 67, 0.96), rgba(47, 125, 91, 0.92) 54%, rgba(127, 191, 159, 0.78)),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+    linear-gradient(130deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98)),
+    linear-gradient(180deg, rgba(198, 61, 54, 0.06), rgba(255, 255, 255, 0));
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  box-shadow: 0 20px 60px -40px rgba(15, 23, 42, 0.28);
 }
 </style>

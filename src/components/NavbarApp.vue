@@ -1,7 +1,7 @@
 <template>
-  <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
+  <nav class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between rounded-full border border-slate-200 bg-white px-4 shadow-sm sm:px-6">
         <!-- Logo -->
         <router-link to="/" class="flex items-center space-x-2">
           <img
@@ -17,13 +17,18 @@
         </router-link>
 
         <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-8">
+        <div class="hidden md:flex items-center gap-2">
           <router-link
-            v-for="item in menus"
+            v-for="(item, index) in menus"
             :key="item.id"
             :to="getMenuTo(item)"
             :target="item.target"
-            class="text-slate-700 hover:text-primary font-medium transition-colors"
+            :class="[
+              'rounded-full px-4 py-2 font-semibold transition-colors',
+              index === menus.length - 1
+                ? 'bg-gradient-to-r from-primary to-red-500 text-white hover:opacity-90'
+                : 'text-slate-700 hover:text-primary'
+            ]"
           >
             {{ item.title }}
           </router-link>
@@ -32,7 +37,7 @@
         <!-- Mobile Menu Button -->
         <button
           @click="mobileMenuOpen = !mobileMenuOpen"
-          class="md:hidden p-2 rounded-lg hover:bg-slate-100"
+          class="rounded-lg p-2 hover:bg-slate-100 md:hidden"
         >
           <i :class="mobileMenuOpen ? 'fas fa-times' : 'fas fa-bars'" class="text-xl"></i>
         </button>
@@ -42,7 +47,7 @@
     <!-- Mobile Menu -->
     <div
       v-if="mobileMenuOpen"
-      class="md:hidden bg-white border-t border-slate-200"
+      class="border-t border-slate-200 bg-white md:hidden"
     >
       <div class="px-4 py-3 space-y-3">
         <router-link

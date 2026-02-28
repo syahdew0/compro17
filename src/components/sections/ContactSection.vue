@@ -1,24 +1,24 @@
 <template>
   <section class="section-container">
     <div class="relative overflow-hidden rounded-[2rem] p-6 md:p-10">
-      <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-primary to-emerald-600"></div>
-      <div class="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-emerald-300/35 blur-3xl"></div>
-      <div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-green-200/25 blur-3xl"></div>
+      <div class="absolute inset-0 bg-gradient-to-br from-white via-slate-50 to-accent"></div>
+      <div class="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-primary/18 blur-3xl"></div>
+      <div class="absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-slate-200/25 blur-3xl"></div>
 
       <div class="relative grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <div class="glass-panel border-white/35 bg-white/10 p-8 text-white md:p-10">
-          <span class="section-kicker border-white/40 bg-white/20 text-white">
+        <div class="card border-slate-200/80 bg-white/85 p-8 md:p-10">
+          <span class="section-kicker">
             {{ sectionState.badge }}
           </span>
-          <h2 class="mt-5 text-4xl font-bold leading-tight md:text-5xl">
+          <h2 class="mt-5 text-4xl font-bold leading-tight text-secondary md:text-5xl">
             {{ sectionState.title }}
           </h2>
-          <p class="mt-5 max-w-xl text-lg leading-relaxed text-emerald-100">
+          <p class="mt-5 max-w-xl text-lg leading-relaxed text-slate-600">
             {{ sectionState.subtitle }}
           </p>
           <router-link
             to="/contact"
-            class="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-semibold text-primary transition-colors hover:bg-slate-100"
+            class="btn-primary mt-8"
           >
             Hubungi Sekarang
             <i class="fas fa-arrow-right text-sm"></i>
@@ -29,10 +29,10 @@
           <div
             v-for="(info, index) in sectionState.contactInfo"
             :key="index"
-            class="glass-panel border-white/30 bg-white/85 p-5 md:p-6"
+            class="card border-slate-200 bg-white p-5 md:p-6"
           >
             <div class="flex items-start gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-secondary text-white">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-red-500 text-white">
                 <i :class="info.icon || 'fas fa-info'" class="text-lg"></i>
               </div>
               <div class="min-w-0">

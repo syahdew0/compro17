@@ -1,55 +1,52 @@
 <template>
   <section class="hero-shell relative overflow-hidden">
-    <div class="hero-gradient absolute inset-0"></div>
-    <div class="hero-soft-glow absolute inset-0"></div>
+    <div class="hero-lines absolute inset-0"></div>
+    <div class="hero-glow absolute inset-0"></div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-10 md:px-8 lg:px-10">
-      <div class="mb-6 flex items-center justify-between text-white md:mb-7">
-        <p class="text-sm font-medium text-white/80">{{ sectionState.badge }}</p>
-        <router-link
-          :to="sectionState.secondaryButton.link"
-          class="inline-flex items-center gap-2 rounded-md border border-white/35 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur hover:bg-white/20"
-        >
-          <i class="fas fa-bars text-[10px]"></i>
-          <span>{{ sectionState.secondaryButton.text }}</span>
-        </router-link>
-      </div>
-
-      <div class="hero-panel rounded-[2rem] p-4 sm:p-5 md:p-6">
-        <div class="grid items-center gap-6 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
-          <div class="hero-image-pill overflow-hidden rounded-[999px]">
-            <img
-              :src="sectionState.image"
-              :alt="sectionState.imageTitle"
-              class="h-full w-full object-cover"
-            />
-          </div>
-
-          <div class="text-white">
-            <p class="mb-2 text-sm font-semibold uppercase tracking-[0.22em] text-emerald-100">
-              {{ sectionState.highlight }}
+    <div class="relative mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 md:px-8 lg:px-10 lg:pb-12">
+      <div class="hero-panel rounded-[2rem] p-5 sm:p-7 md:p-9">
+        <div class="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+          <div class="order-2 lg:order-1">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-slate-500">
+              {{ sectionState.badge }}
             </p>
-            <h1 class="text-4xl font-extrabold leading-[1.02] md:text-5xl lg:text-6xl">
+            <h1 class="mt-3 text-4xl font-extrabold leading-[1.05] text-secondary md:text-5xl lg:text-6xl">
               {{ sectionState.title }}
             </h1>
-            <p class="mt-4 max-w-xl text-base leading-relaxed text-emerald-50/90 md:text-lg">
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 md:text-2xl">
               {{ sectionState.subtitle }}
             </p>
 
-            <div class="mt-6 flex flex-wrap gap-3">
-              <router-link
-                :to="sectionState.primaryButton.link"
-                class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-primary transition-colors hover:bg-emerald-50"
-              >
+            <div class="mt-7 flex flex-wrap gap-3">
+              <router-link :to="sectionState.primaryButton.link" class="btn-primary">
                 {{ sectionState.primaryButton.text }}
+              </router-link>
+              <router-link :to="sectionState.secondaryButton.link" class="btn-secondary">
+                {{ sectionState.secondaryButton.text }}
               </router-link>
             </div>
 
-            <div class="mt-5 flex flex-wrap gap-2">
+            <div class="mt-6 inline-flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full border-2 border-primary/30 bg-white text-primary">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <p class="text-sm font-bold text-secondary">{{ securityLabel }}</p>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2">
+            <div class="hero-image-card relative overflow-hidden rounded-[1.8rem]">
+              <img
+                :src="sectionState.image"
+                :alt="sectionState.imageTitle"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2">
               <div
                 v-for="(attr, index) in sectionState.attributes"
                 :key="index"
-                class="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white/95 backdrop-blur"
+                class="rounded-full border border-slate-300 bg-white px-4 py-1.5 text-xs font-semibold text-slate-700"
               >
                 {{ attr.value }} - {{ attr.label }}
               </div>
@@ -94,6 +91,7 @@ const baseSection = {
 };
 
 const sectionState = ref({ ...baseSection });
+const securityLabel = 'Keamanan Data Terjamin';
 
 // Helper: get cached home data from localStorage
 const getCachedHomeData = () => {
@@ -187,36 +185,39 @@ onMounted(() => {
   min-height: auto;
 }
 
-.hero-gradient {
+.hero-lines {
   background:
-    linear-gradient(120deg, #0f6f5f 0%, #2f7d5b 42%, #4da57b 74%, #86c9a9 100%);
-}
-
-.hero-soft-glow {
-  background:
-    radial-gradient(circle at 88% 10%, rgba(255, 255, 255, 0.22), transparent 35%),
-    radial-gradient(circle at 8% 82%, rgba(255, 255, 255, 0.1), transparent 28%);
+    linear-gradient(rgba(148, 163, 184, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.1) 1px, transparent 1px);
+  background-size: 46px 46px;
+  opacity: 0.22;
 }
 
 .hero-panel {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.26);
-  backdrop-filter: blur(3px);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(248, 250, 252, 0.98));
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 30px 70px -40px rgba(15, 23, 42, 0.25);
 }
 
-.hero-image-pill {
-  height: 230px;
+.hero-glow {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(198, 61, 54, 0.11), transparent 30%),
+    radial-gradient(circle at 88% 88%, rgba(148, 163, 184, 0.18), transparent 34%);
+}
+
+.hero-image-card {
+  height: 300px;
 }
 
 @media (min-width: 768px) {
-  .hero-image-pill {
-    height: 320px;
+  .hero-image-card {
+    height: 420px;
   }
 }
 
 @media (min-width: 1024px) {
-  .hero-image-pill {
-    height: 390px;
+  .hero-image-card {
+    height: 520px;
   }
 }
 </style>

@@ -1,14 +1,14 @@
 <template>
-  <main class="min-h-screen bg-slate-50">
+  <main class="page-shell">
     <!-- Header -->
-    <div class="bg-gradient-to-r from-primary via-emerald-600 to-secondary text-white py-16">
+    <div class="page-hero">
       <div class="section-container">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Pusat Bantuan</h1>
-        <p class="text-xl text-emerald-50">Temukan panduan dan jawaban seputar layanan serta proyek kami</p>
+        <h1 class="page-hero-title">Pusat Bantuan</h1>
+        <p class="page-hero-subtitle">Temukan panduan dan jawaban seputar layanan serta proyek kami</p>
       </div>
     </div>
 
-    <div class="section-container py-12">
+    <div class="page-section">
       <!-- Search -->
       <div class="max-w-2xl mx-auto mb-12">
         <div class="relative">
@@ -16,7 +16,7 @@
             v-model="searchQuery"
             type="text"
             placeholder="Cari bantuan..."
-            class="w-full px-6 py-4 rounded-full border border-slate-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none pl-14"
+            class="surface-input rounded-full pl-14"
           />
           <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"></i>
         </div>
@@ -30,8 +30,8 @@
           class="card p-6 text-center hover:shadow-xl transition-all cursor-pointer"
           @click="selectedCategory = category.id"
         >
-          <div class="w-16 h-16 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4">
-            <i :class="category.icon" class="text-3xl text-secondary"></i>
+          <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+            <i :class="category.icon" class="text-3xl text-primary"></i>
           </div>
           <h3 class="text-lg font-bold text-slate-900 mb-2">{{ category.title }}</h3>
           <p class="text-sm text-slate-600">{{ category.count }} artikel</p>
@@ -49,7 +49,7 @@
           >
             <button
               @click="toggleFaq(index)"
-              class="w-full p-6 flex items-center justify-between text-left hover:bg-slate-50 transition-colors"
+              class="w-full p-6 flex items-center justify-between text-left hover:bg-slate-50/80 transition-colors"
             >
               <h3 class="text-lg font-semibold text-slate-900 pr-4">
                 {{ faq.question }}

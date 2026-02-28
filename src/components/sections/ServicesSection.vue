@@ -12,9 +12,9 @@
         :key="index"
         class="group card relative overflow-hidden p-8"
       >
-        <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-emerald-100 opacity-60 transition-transform duration-500 group-hover:scale-125"></div>
+        <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-secondary/20 opacity-60 transition-transform duration-500 group-hover:scale-125"></div>
         <div class="relative">
-          <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-secondary text-white shadow-lg shadow-emerald-900/20">
+          <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-red-500 text-white shadow-lg shadow-red-900/20">
             <i :class="service.icon || 'fas fa-home'" class="text-2xl"></i>
           </div>
           <h3 class="mb-3 text-xl font-bold text-slate-900">
@@ -23,10 +23,6 @@
           <p class="text-slate-600">
             {{ service.content }}
           </p>
-          <div class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            <span>Pelajari layanan</span>
-            <i class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
-          </div>
         </div>
       </article>
     </div>

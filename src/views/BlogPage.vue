@@ -1,14 +1,14 @@
 <template>
-  <main class="min-h-screen bg-slate-50">
+  <main class="page-shell">
     <!-- Header -->
-    <div class="bg-gradient-primary text-white py-16">
+    <div class="page-hero">
       <div class="section-container">
-        <h1 class="text-4xl md:text-5xl font-bold mb-4">Blog & Artikel</h1>
-        <p class="text-xl text-slate-200">Informasi dan tips seputar properti</p>
+        <h1 class="page-hero-title">Blog & Artikel</h1>
+        <p class="page-hero-subtitle">Informasi dan tips seputar properti</p>
       </div>
     </div>
 
-    <div class="section-container py-12">
+    <div class="page-section">
       <!-- Blog Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <div

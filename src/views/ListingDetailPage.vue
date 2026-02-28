@@ -1,5 +1,5 @@
 <template>
-  <main class="min-h-screen bg-slate-50 pb-16 pt-20">
+  <main class="page-shell pb-16 pt-20">
     <div v-if="isLoading" class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div class="animate-pulse space-y-8">
         <div class="h-96 rounded-2xl bg-slate-200"></div>
@@ -15,7 +15,7 @@
     </div>
 
     <template v-else-if="listing">
-      <div class="bg-slate-900">
+      <div class="bg-gradient-to-r from-primary via-primary/95 to-slate-800">
         <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div class="relative overflow-hidden rounded-2xl">
             <img
@@ -27,13 +27,13 @@
 
             <router-link
               to="/listing"
-              class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-lg bg-white/10 px-4 py-2 text-white backdrop-blur transition-colors hover:bg-white/20"
+              class="absolute left-6 top-6 inline-flex items-center gap-2 rounded-lg bg-white/15 px-4 py-2 text-white backdrop-blur transition-colors hover:bg-white/30"
             >
               <i class="fas fa-arrow-left"></i>
               Kembali
             </router-link>
 
-            <div class="absolute bottom-6 right-6 rounded-lg bg-white/10 px-4 py-2 text-white backdrop-blur">
+            <div class="absolute bottom-6 right-6 rounded-lg bg-white/15 px-4 py-2 text-white backdrop-blur">
               <i class="fas fa-images mr-2"></i>
               {{ images.length }} Foto
             </div>
@@ -46,7 +46,7 @@
               type="button"
               @click="mainImage = img"
               class="h-20 w-24 flex-shrink-0 overflow-hidden rounded-lg border-2 transition-all"
-              :class="mainImage === img ? 'border-secondary' : 'border-transparent opacity-70 hover:opacity-100'"
+              :class="mainImage === img ? 'border-secondary shadow-lg shadow-secondary/25' : 'border-transparent opacity-70 hover:opacity-100'"
             >
               <img :src="img" :alt="`Thumbnail ${idx + 1}`" class="h-full w-full object-cover" />
             </button>
@@ -81,8 +81,8 @@
               </p>
             </div>
 
-            <div class="rounded-2xl bg-gradient-to-r from-primary to-emerald-700 p-6 text-white">
-              <p class="mb-1 text-white/80">Harga</p>
+            <div class="rounded-2xl bg-gradient-to-r from-primary to-slate-800 p-6 text-white">
+              <p class="mb-1 text-slate-200">Harga</p>
               <p class="text-3xl font-bold sm:text-4xl">{{ formatPrice(listing.price) }}</p>
             </div>
 

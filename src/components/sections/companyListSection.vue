@@ -14,7 +14,7 @@
         :class="[
           'rounded-full border px-5 py-2.5 text-sm font-semibold transition-all md:text-base',
           selectedCategory === category.id
-            ? 'border-primary bg-primary text-white shadow-lg shadow-emerald-900/15'
+            ? 'border-primary bg-primary text-white shadow-lg shadow-red-900/15'
             : 'border-slate-200 bg-white text-slate-700 hover:border-primary/30 hover:text-primary'
         ]"
       >
@@ -39,7 +39,7 @@
           <div class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
             Solution
           </div>
-          <div class="absolute right-4 top-4 rounded-full bg-secondary px-3 py-1 text-sm font-bold text-white shadow-md">
+          <div class="absolute right-4 top-4 rounded-full bg-gradient-to-r from-primary to-red-500 px-3 py-1 text-sm font-bold text-white shadow-md">
             {{ formatPrice(listing.price) }}
           </div>
         </div>
